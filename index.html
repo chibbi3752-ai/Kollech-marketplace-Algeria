@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e"><title>كلّش Kollech — كلش في بلاصة وحدة</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--g:#0b3d2e;--g2:#0f6b4f;--lime:#b8e62e;--bg:#f4f6f3;--card:#fff;--ink:#14231c;--mut:#6b7a70;--line:#e3eae4}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink)}
+.app{max-width:480px;margin:auto;min-height:100dvh;padding-bottom:94px}
+header{background:linear-gradient(150deg,var(--g),var(--g2));color:#fff;padding:17px 16px 18px;border-radius:0 0 26px 26px;position:sticky;top:0;z-index:10;box-shadow:0 8px 24px rgba(11,61,46,.25)}
+.top{display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;border-radius:15px;background:var(--lime);display:grid;place-items:center;font-size:27px}
+h1{margin:0;font-size:26px;line-height:1}h1 span{color:var(--lime)}.tag{font-size:12.5px;opacity:.88;margin-top:4px}
+.loc{margin-inline-start:auto;background:rgba(255,255,255,.14);padding:8px 11px;border-radius:999px;font-size:12.5px}
+.search{display:flex;gap:8px;margin-top:14px}.search input{flex:1;border:0;border-radius:14px;padding:14px;font:inherit;font-size:15px;min-width:0}
+.search button{border:0;border-radius:14px;background:var(--lime);padding:0 17px;font-size:19px;cursor:pointer}
+.free{margin-top:11px;font-size:12.5px;background:rgba(184,230,46,.16);border:1px solid rgba(184,230,46,.45);padding:8px 11px;border-radius:11px}
+main{padding:14px}
+.hero{border-radius:21px;padding:19px;color:#fff;min-height:118px;display:flex;flex-direction:column;justify-content:center;transition:background .5s;cursor:pointer;margin-bottom:14px}
+.hero b{font-size:21px;line-height:1.45}.hero span{opacity:.92;font-size:13.5px;margin-top:5px;line-height:1.6}
+.dots{display:flex;gap:6px;margin-top:12px}.dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.45)}.dots i.on{width:24px;background:var(--lime)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px 3px;text-align:center;cursor:pointer;font:inherit;font-size:12px;font-weight:700}
+.cat .ic{display:block;font-size:26px;margin-bottom:5px}.cat.on{outline:2px solid var(--g2);background:#eaf6ef}
+.ad{background:linear-gradient(120deg,#fff3cf,#ffe29a);border:1px dashed #d9a400;border-radius:17px;padding:12px 14px;display:flex;gap:11px;align-items:center;margin-bottom:14px}
+.ad b{font-size:14px}.ad small{display:block;color:#7a5b00;margin-top:2px}.ad .lbl{margin-inline-start:auto;background:#fff;padding:4px 8px;border-radius:999px;font-size:11px;color:#8a6500}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}
+select,input,textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;font:inherit;background:#fff;font-size:14px}
+.sellers{display:flex;gap:9px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.sellerChip{flex:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.row{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 11px}.row h2{font-size:18px;margin:0}.row span{color:var(--mut);font-size:12.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:19px;overflow:hidden;cursor:pointer;position:relative;box-shadow:0 3px 12px rgba(20,50,35,.05)}
+.thumb{height:118px;display:grid;place-items:center;font-size:56px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}
+.fav{position:absolute;top:9px;inset-inline-end:9px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.94);font-size:16px;cursor:pointer;z-index:2}
+.newTag{position:absolute;top:10px;inset-inline-start:9px;background:var(--lime);color:#17300a;font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:999px;z-index:2}
+.body{padding:11px 12px 13px}.price{font-weight:900;color:var(--g2);font-size:15.5px}
+.title{font-weight:700;font-size:13.5px;margin:4px 0;line-height:1.45;min-height:39px}
+.meta{color:var(--mut);font-size:11.5px;line-height:1.65}.badge{display:inline-block;background:#eaf6ef;color:var(--g2);border-radius:999px;padding:2px 7px;font-size:10.5px;font-weight:800}
+.page{display:none}.page.on{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;margin-bottom:13px}
+.panel h3{margin:0 0 8px}.panel p{color:var(--mut);line-height:1.7;font-size:14px;margin:5px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:900;background:var(--g2);color:#fff;cursor:pointer;margin-top:12px}
+.btn.lime{background:var(--lime);color:#17300a}.btn.ghost{background:#eef3ef;color:var(--ink)}.btn.danger{background:#fdecec;color:#b42318}
+.btnRow{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btnRow .btn{margin-top:10px}
+.seller{display:flex;gap:11px;align-items:center}.ava{width:52px;height:52px;flex:none;border-radius:50%;background:linear-gradient(145deg,var(--g2),var(--lime));display:grid;place-items:center;font-size:24px}
+#photoPrev{width:100%;max-height:220px;object-fit:cover;border-radius:15px;display:none;margin-top:10px}
+.myItem{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:9px}
+.myItem .thumb{width:52px;height:52px;border-radius:11px;font-size:27px;flex:none}
+.myItem button{margin-inline-start:auto;border:0;background:#fdecec;color:#b42318;border-radius:10px;padding:8px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom));z-index:20}
+nav button{border:0;background:none;font:inherit;font-size:11.5px;color:var(--mut);padding:6px 2px;border-radius:12px;cursor:pointer}
+nav button .ic{display:block;font-size:21px}nav button.on{color:var(--g2);background:#eaf6ef;font-weight:900}
+nav button.post .ic{width:43px;height:43px;margin:-18px auto 1px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:26px;color:#17300a;box-shadow:0 6px 16px rgba(80,140,0,.3)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;place-items:end center;z-index:30}.modal.on{display:grid}
+.sheet{background:#fff;width:min(480px,100%);max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:18px}
+.sheet .thumb{border-radius:17px;height:195px;font-size:92px}
+.thread{display:flex;flex-direction:column;gap:8px;max-height:46dvh;overflow:auto;padding:6px 0}
+.msg{max-width:82%;padding:10px 13px;border-radius:16px;line-height:1.6;font-size:14px;background:#eef3ef;align-self:flex-start}
+.msg.mine{background:var(--g2);color:#fff;align-self:flex-end}
+.chatBar{display:flex;gap:8px;margin-top:10px}.chatBar input{flex:1}.chatBar button{border:0;border-radius:13px;background:var(--lime);padding:0 18px;font:inherit;font-weight:900;cursor:pointer}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--g);color:#fff;padding:12px 17px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:92%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.newsCard,.priceRow{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:11px;cursor:pointer}
+.newsCard b{line-height:1.6}.newsCard p{color:var(--mut);line-height:1.7;font-size:13.5px;margin:6px 0 0}
+.priceRow{display:flex;align-items:center;gap:11px;cursor:default}.priceRow .pr{margin-inline-start:auto;text-align:left}
+.aiFab{position:fixed;bottom:96px;inset-inline-start:16px;z-index:25;border:0;border-radius:999px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;font:inherit;font-weight:900;padding:13px 17px;box-shadow:0 10px 24px rgba(11,61,46,.35);cursor:pointer}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.empty{text-align:center;color:var(--mut);padding:36px 10px;line-height:1.8}
+</style></head><body><div class="app">
+<header><div class="top"><div class="logo">🛍️</div><div><h1>كلّش <span>Kollech</span></h1><div class="tag">كلش في بلاصة وحدة</div></div><div class="loc">📍 الجزائر</div></div>
+<div class="search"><input id="q" placeholder="ابحث: حذاء، هاتف، سبّاك، تصميم شعار…" oninput="render()"><button aria-label="بحث" onclick="render()">🔍</button></div>
+<div class="free">✅ البيع والشراء والنشر مجانًا بالكامل</div></header>
+<main>
+<section class="page on" id="p-home">
+<div class="hero" id="hero" onclick="heroGo()"></div>
+<div class="cats" id="cats"></div>
+<div class="sellers" style="padding-bottom:4px">
+<button class="sellerChip" onclick="go('ai')">🤖 Kollech AI</button>
+<button class="sellerChip" onclick="go('phones')">📱 أسعار الهواتف في الجزائر</button>
+<button class="sellerChip" onclick="go('news')">📰 أخبار تقنية</button>
+<button class="sellerChip" onclick="go('fx')">💶 أسعار العملات</button>
+<button class="sellerChip" onclick="go('me')">👛 محفظتي</button></div>
+<div class="ad" onclick="cat='delivery';render()" style="cursor:pointer"><div style="font-size:29px">🚚</div><div><b>خدمات توصيل في ولايتك</b><small>اطلب توصيل مشترياتك أو اعرض خدمة التوصيل الخاصة بك</small></div><span class="lbl">جديد</span></div>
+<div class="filters"><select id="wilaya" onchange="render()"></select>
+<select id="sort" onchange="render()"><option value="new">الأحدث أولًا</option><option value="asc">السعر: من الأقل</option><option value="desc">السعر: من الأعلى</option></select></div>
+<div class="row"><h2>⭐ بائعون وحرفيون نشطون</h2></div><div class="sellers" id="sellers"></div>
+<div class="row"><h2 id="feedTitle">أحدث الإعلانات</h2><span id="count"></span></div>
+<div class="grid" id="grid"></div><div class="empty" id="empty" style="display:none">لا توجد نتائج مطابقة.<br>غيّر البحث أو الولاية، أو انشر إعلانك مجانًا.</div>
+</section>
+<section class="page" id="p-post"><div class="panel"><h3>➕ انشر إعلانك — مجانًا</h3>
+<p>بيع منتجًا أو اعرض خدمتك أو حرفتك. بدون عمولة وبدون رسوم نشر.</p>
+<label>صورة الإعلان (اختيارية لكنها تبيع أسرع 📸)</label>
+<input id="f-photo" type="file" accept="image/*" onchange="pickPhoto(this)"><img id="photoPrev" alt="معاينة الصورة">
+<label>العنوان</label><input id="f-title" placeholder="مثال: حذاء رياضي جديد مقاس 42">
+<label>التبويب</label><select id="f-cat"></select>
+<label>السعر (دج) — اتركه فارغًا إن كان «حسب الطلب»</label><input id="f-price" type="number" min="0" placeholder="5000">
+<label>الولاية / المدينة</label><input id="f-city" placeholder="الجزائر العاصمة">
+<label>وصف قصير</label><textarea id="f-desc" rows="3" placeholder="الحالة، التوصيل، الدفع عند الاستلام…"></textarea>
+<button class="btn lime" onclick="publish()">نشر الإعلان مجانًا</button></div></section>
+<section class="page" id="p-fav"><div class="row"><h2>❤️ المفضلة</h2></div><div class="grid" id="favGrid"></div>
+<div class="empty" id="favEmpty">لم تحفظ شيئًا بعد.<br>اضغط القلب على أي إعلان يعجبك.</div></section>
+<section class="page" id="p-me">
+<div class="panel"><h3>🔐 حسابك في كلّش</h3>
+<p id="authStatus">سجّل حسابًا مجانيًا لتنشر إعلاناتك وتراسل البائعين وتحفظ مفضلتك.</p>
+<div id="authForm"><label>الاسم (للحساب الجديد)</label><input id="a-name" placeholder="اسمك أو اسم محلك">
+<label>البريد الإلكتروني أو رقم الهاتف</label><input id="a-id" placeholder="name@mail.com أو 0550...">
+<label>كلمة المرور</label><input id="a-pw" type="password" placeholder="6 أحرف على الأقل">
+<button class="btn lime" onclick="auth('register')">إنشاء حساب مجاني</button>
+<button class="btn ghost" onclick="auth('login')">لدي حساب — تسجيل الدخول</button></div>
+<button class="btn ghost" id="logoutBtn" style="display:none" onclick="logout()">تسجيل الخروج</button></div>
+<div class="panel"><div class="seller"><div class="ava">👤</div><div><b id="meName">زائر</b>
+<div class="meta" id="meMeta">حساب واحد: تبيع، تشتري، وتعرض خدماتك وحرفتك</div></div></div>
+<div id="profileEdit" style="display:none"><label>اسم العرض</label><input id="profileName">
+<button class="btn ghost" onclick="saveName()">حفظ الاسم</button></div>
+<div class="btnRow"><button class="btn" onclick="inbox()">💬 رسائلي</button>
+<button class="btn ghost" onclick="go('fav')">❤️ مفضلتي</button></div></div>
+<div class="panel"><h3>📦 إعلاناتي</h3><div id="myAds"><p>لا إعلانات بعد. أول إعلان مجاني ويأخذ دقيقة.</p></div>
+<button class="btn lime" onclick="go('post')">انشر إعلانًا مجانًا</button></div>
+<div class="panel"><h3>🛡️ شراء آمن</h3><p>قابل البائع في مكان عام، عاين السلعة قبل الدفع، وفضّل الدفع عند الاستلام. لا ترسل مالًا مسبقًا لشخص لا تعرفه، وأبلغ عن أي إعلان مشبوه من صفحة الإعلان.</p></div>
+<div class="panel"><h3>👛 محفظة كلّش</h3>
+<div style="background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border-radius:16px;padding:16px">
+<div style="font-size:12.5px;opacity:.9">رصيدك المتاح</div><div id="walletBal" style="font-size:28px;font-weight:900">0 دج</div>
+<div style="font-size:12px;opacity:.9">دفع آمن للخدمات الإلكترونية عن بُعد، مع حجز المبلغ حتى تأكيد الاستلام</div></div>
+<label>شحن المحفظة (دج)</label><input id="depAmt" type="number" min="100" placeholder="2000">
+<label>وسيلة الدفع</label><select id="depMethod"><option value="baridimob">BaridiMob — بريدي موب</option><option value="visa">Visa — فيزا كارد</option></select>
+<button class="btn lime" onclick="deposit()">شحن عبر BaridiMob / Visa</button>
+<label>سحب إلى حسابك الشخصي خارج التطبيق (دج)</label><input id="wdAmt" type="number" min="500" placeholder="5000" oninput="wdCalc()">
+<div class="meta" id="wdInfo">عمولة سحب رمزية 1٪ (الحد الأدنى 50 دج) تُخصم من المبلغ.</div>
+<label>رقم الحساب / BaridiMob / RIB</label><input id="wdDest" placeholder="00799999... أو رقم BaridiMob">
+<button class="btn" onclick="withdraw()">طلب سحب آلي</button>
+<div id="walletTxns" style="margin-top:10px"></div>
+<p class="meta">ملاحظة: الشحن والسحب في هذه النسخة تجريبيان داخل المحفظة. التفعيل الحقيقي يتم عبر بوابة دفع مرخّصة، ولا تُدخل بيانات بطاقتك داخل التطبيق أبدًا.</p></div>
+</section>
+<section class="page" id="p-news"><div class="row"><h2>📰 أخبار ومختارات تقنية</h2></div><div id="newsList"></div>
+<p class="meta">مختارات تحريرية من فريق كلّش. الربط بمصادر أخبار حية يأتي مع النشر الرسمي.</p></section>
+
+<section class="page" id="p-phones"><div class="row"><h2>📱 أسعار الهواتف في الجزائر</h2></div>
+<input id="phoneQ" placeholder="ابحث عن هاتف أو علامة…" oninput="renderPhones()" style="margin-bottom:12px">
+<div id="phoneList"></div>
+<p class="meta">أسعار استرشادية تقريبية بالدينار، تختلف حسب الولاية والمحل والضمان والذاكرة. قارن قبل الشراء واسأل البائعين في تبويب إلكترونيات.</p></section>
+
+<section class="page" id="p-fx"><div class="row"><h2>💶 أسعار العملات — للاطّلاع فقط</h2></div><div id="fxList"></div>
+<div class="panel"><h3>تنبيه مهم</h3><p>هذه الصفحة لعرض أسعار استرشادية فقط، وليست سوقًا لبيع أو شراء الأورو أو العملات الرقمية. تداول العملات خارج القنوات الرسمية والعملات الافتراضية ممنوع/منظّم قانونًا في الجزائر، لذلك لا نوفر معاملات ولا وساطة هنا. للتحويلات الرسمية استعمل البنوك ومكاتب الصرف المعتمدة.</p></div></section>
+
+<section class="page" id="p-ai"><div class="panel"><h3>🤖 Kollech AI</h3>
+<p>مساعدك داخل كلّش: اسألني عن منتج، سعر هاتف، التوصيل، الدفع والمحفظة، أو كيف تنشر إعلانًا.</p>
+<div class="quick">
+<button class="sellerChip" onclick="askAI('كيف أنشر إعلان؟')">كيف أنشر إعلان؟</button>
+<button class="sellerChip" onclick="askAI('أبحث عن هاتف')">أبحث عن هاتف</button>
+<button class="sellerChip" onclick="askAI('أسعار الهواتف')">أسعار الهواتف</button>
+<button class="sellerChip" onclick="askAI('كيف أدفع وأسحب من المحفظة؟')">الدفع والسحب</button>
+<button class="sellerChip" onclick="askAI('خدمات التوصيل')">التوصيل</button>
+<button class="sellerChip" onclick="askAI('نصائح شراء آمن')">شراء آمن</button></div>
+<div class="thread" id="aiThread" style="max-height:52dvh"></div>
+<div class="chatBar"><input id="aiText" placeholder="اكتب سؤالك لـ Kollech AI…" onkeydown="if(event.key==='Enter')askAI()">
+<button onclick="askAI()">إرسال</button></div></div></section>
+</main></div>
+<button class="aiFab" onclick="go('ai')">🤖 Kollech AI</button>
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<nav>
+<button class="on" data-p="home" onclick="go('home')"><span class="ic">🏠</span>الرئيسية</button>
+<button data-p="home" onclick="go('home');window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">🧭</span>التبويبات</button>
+<button class="post" data-p="post" onclick="go('post')"><span class="ic">＋</span>انشر مجانًا</button>
+<button data-p="fav" onclick="go('fav')"><span class="ic">❤️</span>المفضلة</button>
+<button data-p="me" onclick="go('me')"><span class="ic">👤</span>حسابي</button>
+</nav>
+<script>
+const CATS=[["all","🌟","الكل"],["clothes","👕","ملابس"],["elec","📱","إلكترونيات"],["eserv","💻","خدمات إلكترونية"],["craft","🔧","حرفيون"],["delivery","🚚","التوصيل"],["shops","🏪","المحلات"],["car","🚗","سيارات"],["home","🛋️","المنزل"],["real","🏠","عقارات"]];
+const GRADS=["linear-gradient(145deg,#ffe3ec,#ffc2d4)","linear-gradient(145deg,#dbeafe,#93c5fd)","linear-gradient(145deg,#fef3c7,#fcd34d)","linear-gradient(145deg,#dcfce7,#86efac)","linear-gradient(145deg,#ede9fe,#c4b5fd)","linear-gradient(145deg,#cffafe,#67e8f9)"];
+let seed=[["حذاء رياضي أصلي — مقاس 42","clothes",6500,"الجزائر","أمين ستور","👟","جديد، توصيل 58 ولاية، الدفع عند الاستلام."],
+["عباية وقفطان تقليدي مطرز","clothes",8900,"قسنطينة","دار الأصالة","👗","خياطة حسب الطلب، كل المقاسات."],
+["هاتف ذكي 256GB — حالة ممتازة","elec",72000,"وهران","ياسين فون","📱","بطارية 94٪، مع العلبة والشاحن، ضمان محل."],
+["حاسوب محمول للألعاب RTX","elec",185000,"سطيف","TechDZ","💻","16GB RAM، SSD 1TB، تجربة قبل الشراء."],
+["تصميم شعار وهوية بصرية كاملة","eserv",3000,"عن بُعد","سارة ديزاين","🎨","تسليم 48 ساعة، 3 مقترحات، ملفات جاهزة للطباعة."],
+["إنشاء متجر إلكتروني لنشاطك","eserv",25000,"عن بُعد","وليد ويب","🛒","متجر + دفع عند الاستلام + تدريب على الإدارة."],
+["كهربائي منازل — صيانة وتركيب","craft",null,"البليدة","الحاج عمر","⚡","تدخل سريع، أسعار واضحة قبل البدء."],
+["سبّاك محترف — تسربات وحمامات","craft",null,"عنابة","محمد بلومبيي","🔩","كشف التسرب وإصلاحه في نفس اليوم."],
+["سيارة عائلية 2020 — صيانة كاملة","car",2850000,"تلمسان","خالد أوتو","🚗","أوراق نظيفة، فحص عند ميكانيكي من اختيارك."],
+["أريكة زاوية عصرية 6 مقاعد","home",95000,"جيجل","أثاث النور","🛋️","قماش ضد البقع، توصيل وتركيب داخل الولاية."],
+["شقة F3 للكراء قرب الجامعة","real",35000,"بجاية","وكالة الساحل","🏢","طابق ثالث، مشمسة، عقد رسمي. السعر شهريًا."],
+["جاكيت شتوي دافئ — كل الألوان","clothes",4200,"مستغانم","أمين ستور","🧥","مقاسات S إلى XXL، إرجاع خلال 7 أيام."],
+["توصيل سريع داخل الولاية — دراجة نارية","delivery",400,"الجزائر","Yassine Express","🛵","توصيل في نفس اليوم، الدفع عند الاستلام، تتبع بالهاتف."],
+["توصيل بين الولايات 58 ولاية","delivery",800,"سطيف","DZ Livraison","🚚","طرود ووثائق، تأمين على السلعة، استلام من الباب."],
+["محل هواتف وإكسسوارات — وسط المدينة","shops",null,"سكيكدة","Phone City","🏪","هواتف جديدة ومستعملة، صيانة، إكسسوارات أصلية."],
+["سوبر ماركت الحي — توصيل للمنزل","shops",null,"وهران","سوق البركة","🛒","مواد غذائية وخضر طازجة، طلب بالهاتف وتوصيل سريع."]]
+.map((a,i)=>({id:i+1,t:a[0],c:a[1],p:a[2],city:a[3],s:a[4],e:a[5],d:a[6],g:GRADS[i%6],img:null,views:40+i*17,ownerId:null,createdAt:Date.now()-i*36e5}));
+let items=[...seed],cat="all",favs=new Set(),token=localStorage.getItem("kollech_token")||"",me=null,demo=false,pendingImg=null,chatCtx=null;
+const $=id=>document.getElementById(id),fmt=n=>n?n.toLocaleString("fr-DZ")+" دج":"حسب الطلب",
+esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("on"),2800)}
+function go(p){document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.id==="p-"+p));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));window.scrollTo({top:0})}
+function ago(ts){const h=(Date.now()-ts)/36e5;return h<1?"قبل أقل من ساعة":h<24?"قبل "+Math.floor(h)+" ساعة":"قبل "+Math.floor(h/24)+" يوم"}
+async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{"Content-Type":"application/json",...(token&&token!=="demo"?{Authorization:"Bearer "+token}:{}),...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"حدث خطأ، حاول مجددًا");return d}
+const SLIDES=[["بيع كلش… بلا ما تدفع والو 🎉","انشر إعلانك مجانًا في دقيقة، بلا عمولة وبلا رسوم.","linear-gradient(135deg,#0f6b4f,#14a06b)","post"],["حرفي قريب منك 🔧","كهربائي، سبّاك، نجّار… اعثر على حرفي في ولايتك وراسله مباشرة.","linear-gradient(135deg,#7c4a03,#d97706)","craft"],["خدمات إلكترونية عن بُعد 💻","تصميم، برمجة، تسويق… شباب جزائري يخدمك من أي مكان.","linear-gradient(135deg,#1e3a8a,#2563eb)","eserv"]];
+let slide=0;
+function hero(){const s=SLIDES[slide];$("hero").style.background=s[2];$("hero").innerHTML=`<b>${s[0]}</b><span>${s[1]}</span><div class="dots">${SLIDES.map((_,i)=>`<i class="${i===slide?"on":""}"></i>`).join("")}</div>`}
+function heroGo(){const a=SLIDES[slide][3];if(a==="post")go("post");else{cat=a;render()}}
+setInterval(()=>{slide=(slide+1)%SLIDES.length;hero()},4200);
+function thumb(it){return it.img?`<div class="thumb"><img src="${it.img}" alt=""></div>`:`<div class="thumb" style="background:${it.g||GRADS[it.id%6]}">${it.e||"🛍️"}</div>`}
+function card(it){const fresh=Date.now()-it.createdAt<864e5;
+return `<div class="card" onclick="openDetail(${it.id})"><button class="fav" aria-label="مفضلة" onclick="event.stopPropagation();fav(${it.id})">${favs.has(it.id)?"❤️":"🤍"}</button>${fresh?'<span class="newTag">جديد</span>':""}${thumb(it)}<div class="body"><div class="price">${fmt(it.p)}</div><div class="title">${esc(it.t)}</div><div class="meta">📍 ${esc(it.city)} • ${esc(it.s)}<br>${ago(it.createdAt)} • 👁️ ${it.views||0}<br><span class="badge">✓ موثّق</span> <span class="badge">الدفع عند الاستلام</span></div></div></div>`}
+function render(){
+$("cats").innerHTML=CATS.map(([k,ic,n])=>`<button class="cat ${cat===k?"on":""}" onclick="cat='${k}';render()"><span class="ic">${ic}</span>${n}</button>`).join("");
+const wil=$("wilaya").value||"all",cities=[...new Set(items.map(i=>i.city))];
+$("wilaya").innerHTML='<option value="all">كل الولايات</option>'+cities.map(c=>`<option ${c===wil?"selected":""}>${esc(c)}</option>`).join("");
+$("sellers").innerHTML=[...new Set(items.map(i=>i.s))].map(s=>`<button class="sellerChip" onclick="sellerSheet('${esc(s).replace(/'/g,"")}')">👤 ${esc(s)}</button>`).join("");
+const q=$("q").value.trim(),sort=$("sort").value;
+let list=items.filter(it=>(cat==="all"||it.c===cat)&&(wil==="all"||it.city===wil)&&(!q||(it.t+it.s+it.city+it.d).includes(q)));
+list.sort((a,b)=>sort==="asc"?(a.p??1e15)-(b.p??1e15):sort==="desc"?(b.p??-1)-(a.p??-1):b.createdAt-a.createdAt);
+$("grid").innerHTML=list.map(card).join("");$("empty").style.display=list.length?"none":"block";
+$("count").textContent=list.length+" إعلان";$("feedTitle").textContent=cat==="all"?"أحدث الإعلانات":CATS.find(c=>c[0]===cat)[2];
+const fl=items.filter(i=>favs.has(i.id));$("favGrid").innerHTML=fl.map(card).join("");$("favEmpty").style.display=fl.length?"none":"block";
+const mine=me?items.filter(i=>i.ownerId===me.id):[];
+$("myAds").innerHTML=mine.length?mine.map(it=>`<div class="myItem">${thumb(it)}<div><b style="font-size:13.5px">${esc(it.t)}</b><div class="meta">${fmt(it.p)} • 👁️ ${it.views||0}</div></div><button onclick="delListing(${it.id})">حذف</button></div>`).join(""):"<p>لا إعلانات بعد. أول إعلان مجاني ويأخذ دقيقة.</p>";}
+function openDetail(id){const it=items.find(x=>x.id===id);if(!it)return;
+it.views=(it.views||0)+1;if(!demo)api("/api/listings/"+id+"/view",{method:"POST"}).catch(()=>{});
+$("sheet").innerHTML=`${thumb(it)}<div class="price" style="font-size:23px;margin-top:14px">${fmt(it.p)}</div><h3 style="margin:6px 0">${esc(it.t)}</h3><div class="meta">📍 ${esc(it.city)} • ${ago(it.createdAt)} • 👁️ ${it.views} مشاهدة</div><p style="color:var(--mut);line-height:1.8">${esc(it.d)}</p>
+<div class="seller" style="background:#f4f8f5;border-radius:15px;padding:12px;cursor:pointer" onclick="sellerSheet('${esc(it.s).replace(/'/g,"")}')"><div class="ava">👤</div><div><b>${esc(it.s)}</b> <span class="badge">✓ موثّق</span><div class="meta">اضغط لعرض كل إعلانات هذا البائع</div></div></div>
+${it.c==="eserv"?`<button class="btn" onclick="payService(${it.id})">🔒 ادفع عبر كلّش — BaridiMob / Visa</button>`:""}
+<button class="btn lime" onclick="startChat(${it.id})">💬 راسل البائع</button>
+<div class="btnRow"><button class="btn ghost" onclick="fav(${it.id}).then(()=>openDetail(${it.id}))">${favs.has(it.id)?"❤️ في المفضلة":"🤍 أضف للمفضلة"}</button><button class="btn ghost" onclick="shareListing(${it.id})">↗ مشاركة</button></div>
+<div class="btnRow"><button class="btn danger" onclick="reportListing(${it.id})">🚩 إبلاغ</button><button class="btn ghost" onclick="closeM()">إغلاق</button></div>`;
+$("modal").classList.add("on");render()}
+function sellerSheet(name){const list=items.filter(i=>i.s===name);
+$("sheet").innerHTML=`<div class="seller"><div class="ava">👤</div><div><b style="font-size:18px">${esc(name)}</b><div class="meta">✓ بائع موثّق • ${list.length} إعلان نشط</div></div></div><div class="grid" style="margin-top:15px">${list.map(card).join("")}</div><button class="btn ghost" onclick="closeM()">إغلاق</button>`;$("modal").classList.add("on")}
+function closeM(){$("modal").classList.remove("on")}
+async function shareListing(id){const it=items.find(x=>x.id===id),text=it.t+" — "+fmt(it.p)+" على كلّش Kollech";
+try{if(navigator.share)await navigator.share({title:"كلّش Kollech",text,url:location.href});else{await navigator.clipboard.writeText(text+" "+location.href);toast("نُسخ رابط الإعلان ✓")}}catch(e){}}
+async function reportListing(id){const reason=prompt("ما سبب الإبلاغ؟ (احتيال، محتوى مخالف، سعر مضلل…)");if(!reason)return;
+if(demo||!token){toast("شكرًا، سيُراجع الإعلان 🚩");return}
+try{await api("/api/reports",{method:"POST",body:JSON.stringify({listingId:id,reason})});toast("وصلنا بلاغك، شكرًا 🚩")}catch(e){toast(e.message)}}
+async function fav(id){if(!me){toast("سجّل الدخول لحفظ المفضلة على حسابك");go("me");return}
+if(demo){favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("kollech_demo_favs",JSON.stringify([...favs]));render();return}
+try{const r=await api("/api/favorites/"+id,{method:"POST"});r.favorite?favs.add(id):favs.delete(id);render();toast(r.favorite?"أُضيف إلى المفضلة ❤️":"أُزيل من المفضلة")}catch(e){toast(e.message)}}
+function startChat(id){const it=items.find(x=>x.id===id);
+if(!me){toast("سجّل الدخول أولًا لمراسلة البائع");closeM();go("me");return}
+if(!it.ownerId){toast("هذا بائع تجريبي في النموذج — المراسلة تعمل مع حسابات حقيقية");return}
+if(it.ownerId===me.id){toast("هذا إعلانك أنت 😄 افتح رسائلك من حسابي");return}
+openChat(id,it.ownerId,it.s)}
+async function openChat(listingId,otherId,otherName){chatCtx={listingId,otherId,otherName};const it=items.find(x=>x.id===listingId);
+$("sheet").innerHTML=`<h3 style="margin-top:0">💬 ${esc(otherName)}</h3><div class="meta">${it?esc(it.t):""}</div><div class="thread" id="thread"><p class="meta">جارٍ تحميل المحادثة…</p></div><div class="chatBar"><input id="chatText" placeholder="اكتب رسالتك…" onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">إرسال</button></div><button class="btn ghost" onclick="closeM()">إغلاق</button>`;$("modal").classList.add("on");loadThread()}
+async function loadThread(){if(demo){$("thread").innerHTML='<p class="meta">المحادثات تعمل عند تشغيل الخادم.</p>';return}
+try{const r=await api("/api/messages");const msgs=r.messages.filter(m=>m.listingId===chatCtx.listingId&&(m.fromId===chatCtx.otherId||m.toId===chatCtx.otherId));
+$("thread").innerHTML=msgs.length?msgs.map(m=>`<div class="msg ${m.fromId===me.id?"mine":""}">${esc(m.text)}</div>`).join(""):'<p class="meta">ابدأ المحادثة: اسأل عن التوفر والتوصيل 👋</p>';$("thread").scrollTop=1e6}catch(e){toast(e.message)}}
+async function sendMsg(){const text=$("chatText").value.trim();if(!text)return;$("chatText").value="";
+if(demo){toast("المحادثات تحتاج الخادم");return}
+try{await api("/api/messages",{method:"POST",body:JSON.stringify({listingId:chatCtx.listingId,toId:chatCtx.otherId,text})});loadThread()}catch(e){toast(e.message)}}
+async function inbox(){if(!me){toast("سجّل الدخول أولًا");go("me");return}
+if(demo){toast("الرسائل تعمل عند تشغيل الخادم");return}
+try{const r=await api("/api/messages");const seen=new Map();
+for(const m of r.messages){const other=m.fromId===me.id?m.toId:m.fromId;seen.set(m.listingId+":"+other,{...m,otherId:other})}
+const convs=[...seen.values()];
+$("sheet").innerHTML=`<h3 style="margin-top:0">💬 رسائلي</h3>`+(convs.length?convs.map(c=>`<div class="myItem" style="cursor:pointer" onclick="openChat(${c.listingId},${c.otherId},'${esc(c.otherName).replace(/'/g,"")}')"><div class="ava" style="width:44px;height:44px">👤</div><div><b>${esc(c.otherName)}</b><div class="meta">${esc(c.listingTitle||"")} — ${esc(c.text.slice(0,40))}</div></div></div>`).join(""):'<p class="meta">لا محادثات بعد. راسل بائعًا من صفحة أي إعلان.</p>')+'<button class="btn ghost" onclick="closeM()">إغلاق</button>';$("modal").classList.add("on")}catch(e){toast(e.message)}}
+function pickPhoto(input){const f=input.files[0];if(!f)return;const img=new Image();
+img.onload=()=>{const c=document.createElement("canvas"),sc=Math.min(1,900/img.width);c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);pendingImg=c.toDataURL("image/jpeg",.82);$("photoPrev").src=pendingImg;$("photoPrev").style.display="block";URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)}
+async function publish(){const t=$("f-title").value.trim();
+if(!t){toast("اكتب عنوان الإعلان أولًا");return}
+if(!me){toast("سجّل الدخول أولًا لتنشر إعلانك");go("me");return}
+const c=$("f-cat").value,ic=CATS.find(x=>x[0]===c);
+const payload={t,c,p:$("f-price").value||null,city:$("f-city").value.trim()||"الجزائر",d:$("f-desc").value.trim()||"إعلان جديد على كلّش.",e:ic?ic[1]:"🛍️",img:pendingImg};
+try{let listing;
+if(demo){listing={id:Date.now(),...payload,p:payload.p?+payload.p:null,s:me.name,g:GRADS[Date.now()%6],views:0,ownerId:me.id,createdAt:Date.now()};
+const mine=JSON.parse(localStorage.getItem("kollech_demo_items")||"[]");mine.unshift(listing);localStorage.setItem("kollech_demo_items",JSON.stringify(mine))}
+else listing=(await api("/api/listings",{method:"POST",body:JSON.stringify(payload)})).listing;
+items.unshift(listing);pendingImg=null;$("photoPrev").style.display="none";$("f-title").value=$("f-price").value=$("f-desc").value="";$("f-photo").value="";
+cat="all";$("q").value="";render();go("home");toast("🎉 نُشر إعلانك مجانًا في أعلى القائمة")}catch(e){toast(e.message)}}
+async function delListing(id){if(!confirm("حذف هذا الإعلان نهائيًا؟"))return;
+try{if(demo){const mine=JSON.parse(localStorage.getItem("kollech_demo_items")||"[]").filter(x=>x.id!==id);localStorage.setItem("kollech_demo_items",JSON.stringify(mine))}
+else await api("/api/listings/"+id,{method:"DELETE"});
+items=items.filter(x=>x.id!==id);favs.delete(id);render();toast("حُذف الإعلان")}catch(e){toast(e.message)}}
+function setAuth(t,user){token=t;me=user;localStorage.setItem("kollech_token",t);localStorage.setItem("kollech_user",JSON.stringify(user));
+$("meName").textContent=user.name;$("meMeta").textContent="حساب بائع وحرفي • "+user.identifier;$("profileName").value=user.name;$("profileEdit").style.display="block";
+$("authStatus").textContent="مرحبًا "+user.name+" 👋 حسابك مفعّل: انشر، بِع، راسل، واحفظ مفضلتك.";
+$("authForm").style.display="none";$("logoutBtn").style.display="block";render()}
+function logout(){localStorage.removeItem("kollech_token");localStorage.removeItem("kollech_user");location.reload()}
+async function auth(kind){const name=$("a-name").value.trim(),identifier=$("a-id").value.trim().toLowerCase(),password=$("a-pw").value;
+try{if(demo){const users=JSON.parse(localStorage.getItem("kollech_demo_users")||"[]");
+if(kind==="register"){if(name.length<2)throw new Error("اكتب اسمك");if(password.length<6)throw new Error("كلمة المرور 6 أحرف على الأقل");
+if(users.some(u=>u.identifier===identifier))throw new Error("هذا الحساب موجود، سجّل الدخول");
+const u={id:Date.now(),name,identifier,password};users.push(u);localStorage.setItem("kollech_demo_users",JSON.stringify(users));setAuth("demo",u);toast("🎉 أُنشئ حسابك مجانًا (وضع تجريبي)")}
+else{const u=users.find(u=>u.identifier===identifier&&u.password===password);if(!u)throw new Error("بيانات الدخول غير صحيحة");setAuth("demo",u);toast("مرحبًا بعودتك 👋")}return}
+const r=await api("/api/auth/"+kind,{method:"POST",body:JSON.stringify({name,identifier,password})});
+setAuth(r.token,r.user);await loadFavs();await loadWallet();toast(kind==="register"?"🎉 أُنشئ حسابك مجانًا":"مرحبًا بعودتك 👋")}catch(e){toast(e.message)}}
+async function saveName(){const name=$("profileName").value.trim();if(name.length<2){toast("الاسم قصير جدًا");return}
+try{if(!demo)await api("/api/me",{method:"PATCH",body:JSON.stringify({name})});
+me.name=name;items.forEach(i=>{if(i.ownerId===me.id)i.s=name});setAuth(token,me);toast("حُفظ الاسم ✓")}catch(e){toast(e.message)}}
+async function loadFavs(){if(!token||demo)return;try{favs=new Set((await api("/api/favorites")).ids);render()}catch(e){}}
+async function init(){hero();render();
+try{items=(await api("/api/listings")).listings;render();
+if(token&&token!=="demo"){const r=await api("/api/me");setAuth(token,r.user);await loadFavs()}}
+catch(e){demo=true;const mine=JSON.parse(localStorage.getItem("kollech_demo_items")||"[]");items=[...mine,...seed];
+favs=new Set(JSON.parse(localStorage.getItem("kollech_demo_favs")||"[]"));
+if(token==="demo"){try{setAuth("demo",JSON.parse(localStorage.getItem("kollech_user")))}catch(_){}}
+render();toast("وضع تجريبي على جهازك — شغّل الخادم للحسابات الحقيقية")}}
+
+/* ===== Kollech extras: news, phone prices, FX info, wallet, Kollech AI ===== */
+const NEWS=[
+["كيف تختار هاتفًا مناسبًا لميزانيتك في الجزائر؟","ركّز على المعالج والبطارية والذاكرة قبل الكاميرا، وقارن سعر نفس النسخة بين ثلاثة محلات على الأقل، واسأل دائمًا عن الضمان وتوفر قطع الغيار."],
+["الدفع عند الاستلام أم الدفع المسبق؟","للمنتجات المادية يبقى الدفع عند الاستلام ومعاينة السلعة هو الخيار الأسلم. أما الخدمات الإلكترونية عن بُعد، فالدفع عبر وسيط يحجز المبلغ حتى تأكيد الاستلام يحمي الطرفين."],
+["حرفيون وتوصيل: السوق المحلي ينتقل إلى الهاتف","طلبات الصيانة والتوصيل داخل الولاية أصبحت تُحجز بالهاتف والمحادثة. صورة واضحة للعطل ووصف دقيق للمكان يوفّران عليك وقتًا ومالًا."],
+["احمِ حسابك من الاحتيال","لا تشارك رمز التحقق مع أي شخص، ولا تدفع خارج المنصة لعروض أرخص من السوق بشكل مريب، وتحقق من تقييمات البائع قبل أي تحويل."],
+["ذكاء اصطناعي في جيبك","مساعدات الذكاء الاصطناعي تساعدك في البحث والمقارنة وكتابة وصف إعلانك. جرّب Kollech AI داخل التطبيق لأسئلتك اليومية حول السوق."]];
+function renderNews(){$("newsList").innerHTML=NEWS.map((n,i)=>`<div class="newsCard" onclick="openNews(${i})"><span class="badge">تقنية وسوق</span><br><b>${n[0]}</b><p>${n[1].slice(0,95)}…</p></div>`).join("")}
+function openNews(i){$("sheet").innerHTML=`<span class="badge">📰 أخبار تقنية</span><h3 style="line-height:1.7">${NEWS[i][0]}</h3><p style="color:var(--mut);line-height:1.9">${NEWS[i][1]}</p><button class="btn ghost" onclick="closeM()">إغلاق</button>`;$("modal").classList.add("on")}
+const PHONES=[["Samsung Galaxy A15","Samsung",28500,34000],["Samsung Galaxy A35","Samsung",58000,68000],
+["Samsung Galaxy S24","Samsung",165000,190000],["Redmi Note 13","Xiaomi",36000,43000],
+["Redmi 13C","Xiaomi",24500,29000],["Poco X6 Pro","Xiaomi",72000,85000],
+["iPhone 13","Apple",145000,165000],["iPhone 15","Apple",205000,235000],
+["Realme 12","Realme",39000,46000],["Oppo A58","Oppo",32000,38000],
+["Infinix Hot 40","Infinix",26000,31000],["Honor X8b","Honor",45000,52000]];
+function renderPhones(){const q=($("phoneQ").value||"").toLowerCase();
+const list=PHONES.filter(x=>(x[0]+x[1]).toLowerCase().includes(q));
+$("phoneList").innerHTML=list.length?list.map(x=>`<div class="priceRow"><div style="font-size:30px">📱</div>
+<div><b>${x[0]}</b><div class="meta">${x[1]} • سعر استرشادي في الجزائر</div></div>
+<div class="pr"><b style="color:var(--g2)">${x[2].toLocaleString("fr-DZ")} – ${x[3].toLocaleString("fr-DZ")} دج</b></div></div>`).join("")
+:'<div class="empty">لا يوجد هاتف مطابق في القائمة الحالية.</div>'}
+const FX=[["🇪🇺 الأورو EUR","للاطّلاع فقط"],["🇺🇸 الدولار USD","للاطّلاع فقط"],["🇬🇧 الجنيه GBP","للاطّلاع فقط"]];
+function renderFx(){$("fxList").innerHTML=FX.map(x=>`<div class="priceRow"><div><b>${x[0]}</b><div class="meta">${x[1]} — يُحدَّث السعر الاسترشادي من إدارة كلّش عند النشر الرسمي</div></div><div class="pr"><span class="badge">معلومة فقط</span></div></div>`).join("")}
+
+/* wallet */
+let wallet={balance:0,transactions:[],withdrawals:[]};
+function demoWallet(){try{return JSON.parse(localStorage.getItem("kollech_demo_wallet"))||wallet}catch(e){return wallet}}
+function saveDemoWallet(){localStorage.setItem("kollech_demo_wallet",JSON.stringify(wallet))}
+function renderWallet(){$("walletBal").textContent=(wallet.balance||0).toLocaleString("fr-DZ")+" دج";
+const tx=(wallet.transactions||[]).slice(-6).reverse();
+$("walletTxns").innerHTML=tx.length?tx.map(t=>`<div class="meta" style="border-top:1px solid var(--line);padding:7px 0">
+${t.amount>=0?"🟢":"🔴"} ${esc(t.label)} — <b>${Math.abs(t.amount).toLocaleString("fr-DZ")} دج</b> • ${ago(t.createdAt)}</div>`).join("")
+:'<p class="meta">لا عمليات بعد في المحفظة.</p>'}
+async function loadWallet(){if(!me){renderWallet();return}
+if(demo){wallet=demoWallet();renderWallet();return}
+try{wallet=await api("/api/wallet")}catch(e){} renderWallet()}
+function wdCalc(){const a=+$("wdAmt").value||0,fee=Math.max(50,Math.round(a*0.01));
+$("wdInfo").textContent=a?`العمولة الرمزية: ${fee.toLocaleString("fr-DZ")} دج — يصلك صافيًا: ${Math.max(0,a-fee).toLocaleString("fr-DZ")} دج`
+:"عمولة سحب رمزية 1٪ (الحد الأدنى 50 دج) تُخصم من المبلغ."}
+async function deposit(){if(!me){toast("سجّل الدخول أولًا");return}
+const amount=+$("depAmt").value,method=$("depMethod").value;
+if(!amount||amount<100){toast("أدخل مبلغ شحن صحيحًا (100 دج على الأقل)");return}
+if(!confirm("شحن تجريبي داخل المحفظة حتى ربط بوابة دفع مرخّصة. لا تُدخل بيانات بطاقتك هنا. متابعة؟"))return;
+try{if(demo){wallet=demoWallet();wallet.balance+=amount;
+wallet.transactions.push({amount,label:"شحن "+(method==="visa"?"Visa":"BaridiMob")+" (تجريبي)",createdAt:Date.now()});
+saveDemoWallet()}
+else wallet=await api("/api/wallet/deposit",{method:"POST",body:JSON.stringify({amount,method})});
+renderWallet();toast("تم شحن المحفظة ✓")}catch(e){toast(e.message)}}
+async function withdraw(){if(!me){toast("سجّل الدخول أولًا");return}
+const amount=+$("wdAmt").value,destination=$("wdDest").value.trim();
+if(!amount||amount<500){toast("الحد الأدنى للسحب 500 دج");return}
+if(destination.length<6){toast("أدخل رقم حسابك أو BaridiMob");return}
+try{if(demo){wallet=demoWallet();if(wallet.balance<amount)throw new Error("رصيدك لا يكفي");
+const fee=Math.max(50,Math.round(amount*0.01));wallet.balance-=amount;
+wallet.transactions.push({amount:-amount,label:"طلب سحب آلي (عمولة "+fee+" دج)",createdAt:Date.now()});saveDemoWallet();
+toast("سُجّل طلب السحب — يصلك "+(amount-fee).toLocaleString("fr-DZ")+" دج عند التفعيل الحقيقي")}
+else{const r=await api("/api/wallet/withdraw",{method:"POST",body:JSON.stringify({amount,destination})});
+wallet=r.wallet;toast("سُجّل طلب السحب — الصافي "+r.net.toLocaleString("fr-DZ")+" دج بعد عمولة "+r.fee.toLocaleString("fr-DZ")+" دج")}
+renderWallet()}catch(e){toast(e.message)}}
+async function payService(id){const it=items.find(x=>x.id===id);
+if(!me){toast("سجّل الدخول أولًا للدفع عبر كلّش");closeM();go("me");return}
+if(!it.p){toast("اتفق على السعر مع مقدم الخدمة أولًا في المحادثة");return}
+if(!confirm(`دفع ${fmt(it.p)} عبر محفظة كلّش؟\nيُحجز المبلغ ولا يُحرَّر لمقدم الخدمة إلا بعد تأكيدك استلام الخدمة.`))return;
+try{if(demo){wallet=demoWallet();if(wallet.balance<it.p)throw new Error("رصيد المحفظة لا يكفي — اشحن أولًا من حسابي");
+wallet.balance-=it.p;wallet.transactions.push({amount:-it.p,label:"دفع محجوز لخدمة: "+it.t,createdAt:Date.now()});saveDemoWallet()}
+else{const r=await api("/api/orders",{method:"POST",body:JSON.stringify({listingId:id})});wallet=r.wallet}
+renderWallet();closeM();toast("🔒 تم حجز المبلغ بأمان حتى تأكيد الاستلام")}
+catch(e){toast(e.message);if(/رصيد/.test(e.message)){closeM();go("me")}}}
+
+/* Kollech AI (on-device assistant; real LLM connects server-side later) */
+let aiStarted=false;
+function aiSay(text,mine){const d=document.createElement("div");d.className="msg"+(mine?" mine":"");
+d.innerHTML=text;$("aiThread").appendChild(d);$("aiThread").scrollTop=1e6;return d}
+function aiBrain(q){q=q.toLowerCase();
+const found=items.filter(i=>(i.t+i.s+i.city).toLowerCase().split(/\s+/).some(w=>w.length>2&&q.includes(w))).slice(0,3);
+if(/سلام|مرحب|اهلا|أهلا|صباح|مساء/.test(q))return "أهلًا بيك في كلّش 👋 اسألني عن منتج أو خدمة أو سعر هاتف أو التوصيل أو الدفع، وسأدلك على أسرع طريق.";
+if(/انشر|نشر|ابيع|أبيع|اعلان|إعلان/.test(q))return "للنشر مجانًا: اضغط زر <b>＋ انشر مجانًا</b> أسفل الشاشة، أضف صورة وعنوانًا وسعرًا وولايتك، ثم «نشر». الصورة الواضحة والسعر الصادق يبيعان أسرع.";
+if(/هاتف|هواتف|سامسونج|samsung|iphone|ايفون|redmi|شاومي/.test(q)){
+const ph=PHONES.filter(x=>q.includes(x[1].toLowerCase())||x[0].toLowerCase().split(" ").some(w=>w.length>2&&q.includes(w))).slice(0,3);
+const list=(ph.length?ph:PHONES.slice(0,3)).map(x=>`• ${x[0]}: ${x[2].toLocaleString("fr-DZ")} – ${x[3].toLocaleString("fr-DZ")} دج`).join("<br>");
+return "أسعار استرشادية في الجزائر:<br>"+list+"<br>افتح تبويب <b>أسعار الهواتف</b> للقائمة الكاملة، وقارن بين المحلات قبل الشراء."}
+if(/توصيل|livraison|يوصل/.test(q))return "عندنا تبويب <b>🚚 التوصيل</b>: موصّلون داخل الولاية وبين الولايات. اتفق على السعر والمدة في المحادثة قبل تأكيد الطلب، وفضّل الدفع عند الاستلام للمنتجات.";
+if(/دفع|محفظ|سحب|baridi|بريدي|visa|فيزا|عمول/.test(q))return "للخدمات الإلكترونية تدفع عن بُعد عبر <b>محفظة كلّش</b> (BaridiMob أو Visa عند تفعيل بوابة الدفع المرخّصة)، ويُحجز المبلغ حتى تأكيد الاستلام. السحب إلى حسابك الشخصي خارج التطبيق بعمولة رمزية 1٪ (حد أدنى 50 دج). تجد كل هذا في <b>حسابي ← محفظة كلّش</b>.";
+if(/اورو|أورو|euro|عمل|دولار|usdt|كريبتو/.test(q))return "عندنا صفحة <b>أسعار العملات للاطّلاع فقط</b>. لا نوفر بيع أو شراء الأورو أو العملات الرقمية، لأن تداولها خارج القنوات الرسمية ممنوع/منظّم في الجزائر. للتحويلات الرسمية استعمل البنك أو مكتب صرف معتمدًا.";
+if(/محل|محلات|متجر/.test(q))return "تبويب <b>🏪 المحلات</b> يجمع محلات الهواتف والسوبر ماركت وغيرها في ولايتك. اضغط أي محل لعرض إعلاناته ومراسلته.";
+if(/حرفي|كهربائي|سباك|سبّاك|نجار|صيان/.test(q))return "افتح تبويب <b>🔧 حرفيون</b> واختر ولايتك من الفلتر. صِف العطل بدقة وأرسل صورة في المحادثة، واتفق على السعر قبل بدء العمل.";
+if(/آمن|امن|احتيال|نصب|ثقة/.test(q))return "شراء آمن: قابل في مكان عام، عاين قبل الدفع، فضّل الدفع عند الاستلام، لا تشارك رمز التحقق أبدًا، وأبلغ عن أي إعلان مشبوه من زر 🚩 في صفحته.";
+if(/خبر|اخبار|أخبار|تقني/.test(q))return "افتح تبويب <b>📰 أخبار تقنية</b> من الصفحة الرئيسية، فيه مختارات حول الهواتف والدفع الآمن والسوق المحلي.";
+if(found.length)return "وجدت لك في السوق الآن:<br>"+found.map(i=>`• <b>${esc(i.t)}</b> — ${fmt(i.p)} (${esc(i.city)})`).join("<br>")+"<br>ابحث عنها في الرئيسية أو راسل البائع من صفحة الإعلان.";
+return "نقدر نساعدك في: البحث عن منتج أو خدمة، أسعار الهواتف، التوصيل، المحلات، الحرفيين، الدفع والمحفظة، ونصائح الشراء الآمن. جرّب مثلًا: «أبحث عن حذاء» أو «أسعار الهواتف»."}
+function askAI(preset){const text=(preset||$("aiText").value).trim();if(!text)return;$("aiText").value="";
+if(!aiStarted){aiStarted=true}
+aiSay(esc(text),true);const wait=aiSay("🤖 Kollech AI يكتب…");
+setTimeout(()=>{wait.innerHTML=aiBrain(text);$("aiThread").scrollTop=1e6},550)}
+function renderExtras(){renderNews();renderPhones();renderFx();renderWallet();
+if(!aiStarted){aiStarted=true;aiSay("أهلًا، أنا <b>Kollech AI</b> 🤖 مساعدك داخل كلّش. اسألني عن أي منتج أو خدمة أو سعر.")}}
+
+$("f-cat").innerHTML=CATS.slice(1).map(([k,ic,n])=>`<option value="${k}">${ic} ${n}</option>`).join("");
+init().then(()=>{renderExtras();loadWallet()});
+</script></body></html>

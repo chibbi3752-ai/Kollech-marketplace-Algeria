@@ -1,0 +1,1 @@
+{"name":"kollech","version":"0.1.0","private":true,"description":"Kollech كلّش — free marketplace for everything; revenue from ads only","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=18"}}
